@@ -1,0 +1,33 @@
+name: Report a problem
+description: Something doesn't work, looks wrong or crashes
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead. Screenshots help, but issues are public, so leave out private photos.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Framebath version
+      description: Shown in Help › About Framebath
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Ubuntu version and graphics card
+      placeholder: Ubuntu 24.04, NVIDIA RTX 4070
+  - type: input
+    id: art
+    attributes:
+      label: ART version
+      placeholder: 1.26.12
+  - type: input
+    id: camera
+    attributes:
+      label: Camera and file type
+      placeholder: Nikon Z6, NEF
