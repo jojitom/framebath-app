@@ -1,0 +1,16 @@
+name: Suggest an idea
+description: A feature or improvement you'd like to see
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What would you like to do?
+      description: Describe what you're trying to achieve and what gets in the way today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could it work?
+      description: Optional. Examples from other apps are welcome.

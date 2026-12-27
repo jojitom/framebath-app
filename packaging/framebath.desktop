@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Framebath
+Comment=Non-destructive RAW photo editor
+Exec=framebath
+Icon=framebath
+Terminal=false
+Categories=Graphics;Photography;
