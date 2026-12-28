@@ -10,9 +10,9 @@ inline QString name(HP5 variant){
 }
 inline QString description(HP5 variant){
  switch(variant){
- case HP5::Minus:return "Firm blacks · lighter grain";
- case HP5::Plus:return "Lifted blacks · strongest grain · softer white point";
- default:return "Slightly lifted blacks · medium grain";
+ case HP5::Minus:return "Firm blacks · lightest grain";
+ case HP5::Plus:return "Lifted blacks · a little more grain · softer white point";
+ default:return "Slightly lifted blacks · light grain";
  }
 }
 inline Tone hp5Tone(HP5 variant){
@@ -53,12 +53,13 @@ inline Color hp5Color(){
  return c;
 }
 inline Grain hp5Grain(HP5 variant){
- Grain g;g.amount=variant==HP5::Minus?40:variant==HP5::Plus?50:45;
- g.size=50;g.rough=50;g.colored=false;return g;
+ // Fine, light grain chosen by eye, not the source styles' 40/45/50 at size 50.
+ Grain g;g.amount=variant==HP5::Minus?10:variant==HP5::Plus?14:12;
+ g.size=0;g.rough=20;g.colored=false;return g;
 }
 inline QJsonObject hp5(HP5 variant){
  auto g=hp5Grain(variant);
- auto creative=QJsonObject{{"amount",g.amount},{"size",g.size},{"rough",g.rough},{"colored",false},{"lut",""},{"strength",100}};
+ auto creative=QJsonObject{{"amount",g.amount},{"size",g.size},{"roughness",g.rough},{"colored",false},{"lut",""},{"strength",100}};
  // Only tone/color/creative change; exposure, saturation, crop and ratings are retained.
  return {{"tone",encodeTone(hp5Tone(variant))},{"color",encodeColor(hp5Color())},
          {"creative",QString::fromUtf8(QJsonDocument(creative).toJson(QJsonDocument::Compact))}};

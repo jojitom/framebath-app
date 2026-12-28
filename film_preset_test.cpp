@@ -11,7 +11,8 @@ int main(int argc,char** argv){
  auto plus=filmPreset::hp5(HP5::Plus);
  const std::array<int,6> target{3,-3,-20,-10,30,35};
  auto a=decodeExportEdits(minus,false),b=decodeExportEdits(standard,false),c=decodeExportEdits(plus,false);
- assert(a.grain.amount==40&&b.grain.amount==45&&c.grain.amount==50&&!b.grain.colored);
+ assert(a.grain.amount==10&&b.grain.amount==12&&c.grain.amount==14);
+ for(const auto& v:{a,b,c})assert(v.grain.size==0&&v.grain.rough==20&&!v.grain.colored);
  assert(a.tone.endpoint(0,false)<b.tone.endpoint(0,false)&&b.tone.endpoint(0,false)<c.tone.endpoint(0,false));
  assert(std::abs(b.tone.endpoint(0,false)-10./255)<1e-10);
  assert(std::abs(c.tone.endpoint(0,false)-34./255)<1e-10);
