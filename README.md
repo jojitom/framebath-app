@@ -1,8 +1,11 @@
 <div align="center">
 
-<img src="packaging/framebath.svg" width="84" alt="">
-
-# Framebath
+<h1>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
+  <img src="docs/logo-light.svg" width="440" alt="Framebath">
+</picture>
+</h1>
 
 **A modern, non-destructive RAW photo editor for Linux.**
 
