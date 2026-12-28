@@ -30,6 +30,11 @@ jobs:
           mkdir ../dist
           cp "framebath_${GITHUB_REF_NAME#v}_amd64.deb" ../dist/framebath_amd64.deb
           cd ../dist && sha256sum framebath_amd64.deb > SHA256SUMS
+      - name: Install and open the package on each supported Ubuntu
+        run: |
+          for version in 24.04 26.04 26.10; do
+            docker run --rm -v "$PWD:/work:ro" "ubuntu:$version" sh /work/packaging/check-install.sh /work/dist/framebath_amd64.deb
+          done
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
