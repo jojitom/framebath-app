@@ -160,22 +160,24 @@ public:
 };
 inline QIcon icon(Glyph g){return QIcon(new GlyphEngine(g));}
 
-// The Framebath mark on a 24-unit grid: three frames in perspective, the front one fully developed.
+// The Framebath mark on a 24-unit grid: frames in perspective, fading out behind the front one.
 inline QPixmap logoMark(int size,double ratio){
  QPixmap out(QSizeF(size*ratio,size*ratio).toSize());out.setDevicePixelRatio(ratio);out.fill(Qt::transparent);
  auto frame=[](double inset){ // a square with continuous corners, inset inside the unit square
   const double a=inset,b=1-inset,e=.256-inset*.96,c=e*.3;QPainterPath p(QPointF(a+e,a));
   p.lineTo(b-e,a);p.cubicTo(b-c,a,b,a+c,b,a+e);p.lineTo(b,b-e);p.cubicTo(b,b-c,b-c,b,b-e,b);
   p.lineTo(a+e,b);p.cubicTo(a+c,b,a,b-c,a,b-e);p.lineTo(a,a+e);p.cubicTo(a,a+c,a+c,a,a+e,a);p.closeSubpath();return p;};
- const std::pair<QPolygonF,double> frames[]={
-  {QPolygonF(QList<QPointF>{{.42,2.09},{14.48,.76},{14.35,15.52},{1.02,18.42}}),.34},
-  {QPolygonF(QList<QPointF>{{4.03,3.13},{18.7,1.58},{18.35,17.31},{4.48,20.64}}),.62},
-  {QPolygonF(QList<QPointF>{{8.29,4.34},{23.58,2.53},{22.94,19.36},{8.51,23.24}}),1.}};
+ struct Frame {QList<QPointF> corners;double rim,strength;};
+ const Frame frames[]={ // back to front: each step is thinner and fainter
+  {{{.04,2.03},{13.68,.75},{13.58,15.03},{.65,17.8}},.03,.08},
+  {{{2.37,2.69},{16.42,1.29},{16.18,16.19},{2.88,19.24}},.04,.22},
+  {{{5.27,3.52},{19.79,1.94},{19.36,17.62},{5.65,21.02}},.05,.5},
+  {{{8.93,4.57},{23.96,2.75},{23.28,19.37},{9.1,23.25}},.07,1.}};
  QPainter p(&out);p.setRenderHint(QPainter::Antialiasing);p.scale(size/24.,size/24.);
- for(const auto& [corners,strength]:frames){
-  QTransform t;if(!QTransform::squareToQuad(corners,t))continue;
-  const QPainterPath outer=t.map(frame(0)),inner=t.map(frame(.0667));
-  p.setCompositionMode(QPainter::CompositionMode_Clear);p.setPen(QPen(Qt::black,1.));p.setBrush(Qt::black);p.drawPath(outer); // keeps a gap around the frame in front
+ for(const auto& [corners,rim,strength]:frames){
+  QTransform t;if(!QTransform::squareToQuad(QPolygonF(corners),t))continue;
+  const QPainterPath outer=t.map(frame(0)),inner=t.map(frame(rim));
+  p.setCompositionMode(QPainter::CompositionMode_Clear);p.setPen(QPen(Qt::black,.9));p.setBrush(Qt::black);p.drawPath(outer); // keeps a gap around the frame in front
   p.setCompositionMode(QPainter::CompositionMode_SourceOver);p.fillPath(outer.subtracted(inner),QColor::fromRgbF(1,1,1,strength));
  }
  return out;
