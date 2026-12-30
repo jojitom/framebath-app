@@ -94,3 +94,9 @@ ART_CLI=/absolute/path/to/ART-cli ./build/framebath
 ## Credits
 
 Built with [Qt 6](https://www.qt.io/), [ART](https://artraweditor.github.io/), Little CMS and LibTIFF. The interface font is Hanken Grotesk ([SIL Open Font License](assets/fonts/OFL.txt)). The film looks are independent interpretations of [published styles](docs/hp5-presets.md) and are not affiliated with or endorsed by Ilford or Capture One. [Photo credits](docs/screenshots/CREDITS.md) · [Release history](docs/release-history.md)
+
+## License
+
+Framebath is free software under the [GNU General Public License, version 3](LICENSE). You can use, study, share and change it, and if you share a changed version, you must share its source code under the same license.
+
+The interface font, the published styles behind the film looks and the photos in the screenshots keep their own licenses, linked under Credits.

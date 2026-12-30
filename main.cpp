@@ -516,7 +516,7 @@ class Window:public QMainWindow{
   connect(surrounds,&QActionGroup::triggered,this,[this](QAction* a){canvas->setSurround(QColor(a->data().toString()));});surrounds->actions().first()->setChecked(true);
   add(view,"Reset workspace layout",{},[this]{setGrid(false);showTools->setChecked(true);showStrip->setChecked(true);toolsRight->setChecked(false);defaultSizes();});
   add(help,"Keyboard shortcuts",{QKeySequence("?"),QKeySequence("F1")},[this]{showShortcuts();});
-  add(help,"About Framebath",{},[this]{QMessageBox::about(this,"Framebath",QString("Framebath %1\nExecutable: %2\nCatalog: %3").arg(qApp->applicationVersion(),qApp->applicationFilePath(),db.databaseName()));});
+  add(help,"About Framebath",{},[this]{QMessageBox::about(this,"Framebath",QString("Framebath %1\nFree software under the GNU General Public License, version 3. It comes with no warranty.\nSource code: https://github.com/jojitom/framebath-app\n\nExecutable: %2\nCatalog: %3").arg(qApp->applicationVersion(),qApp->applicationFilePath(),db.databaseName()));});
   for(int n=0;n<=5;++n)connect(new QShortcut(QKeySequence(QString::number(n)),this),&QShortcut::activated,this,[this,n]{rate(n);});
  }
  void loadTone(QString data){tone=decodeTone(data);auto fields=toneFields();for(int i=0;i<9;++i){toneSliders[i]->setValue(*fields[i]);*fields[i]=toneSliders[i]->value();}curve->update();curveSection->refresh();}

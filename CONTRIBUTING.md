@@ -19,4 +19,6 @@ Suggestions, bug reports and code proposals are all welcome. Only the maintainer
    The `gpu_preview` test needs an OpenCL driver, such as the `pocl-opencl-icd` package.
 4. Open a pull request that says what changes for the person using the app. Add a screenshot if it looks different.
 
+By proposing a change, you agree that it can be shared under Framebath's [license](LICENSE), GPL version 3.
+
 Two rules protect people's work: never write to original photos, and keep existing catalogs readable.

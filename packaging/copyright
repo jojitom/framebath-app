@@ -1,0 +1,33 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Framebath
+Source: https://github.com/jojitom/framebath-app
+
+Files: *
+Copyright: 2026 jojitom and Framebath contributors
+License: GPL-3.0-only
+
+Files: assets/fonts/*
+Copyright: 2021 The Hanken Grotesk Project Authors
+License: OFL-1.1
+ The full text is in /usr/share/doc/framebath/HankenGrotesk-OFL.txt.
+
+Files: film_presets.hpp
+Copyright: 2026 jojitom and Framebath contributors
+           2019 CaptureOne_FilmStyles authors
+License: GPL-3.0-only and Expat
+Comment: The Ilford HP5 looks are based on MIT-licensed styles. Their license is in
+ /usr/share/doc/framebath/hp5-preset-MIT.txt.
+
+License: GPL-3.0-only
+ This program is free software: you can redistribute it and/or modify it under
+ the terms of the GNU General Public License, version 3, as published by the
+ Free Software Foundation.
+ .
+ This program is distributed in the hope that it will be useful, but WITHOUT ANY
+ WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ PARTICULAR PURPOSE. See the GNU General Public License for more details.
+ .
+ On Debian and Ubuntu, the full text is in /usr/share/common-licenses/GPL-3.
+
+License: Expat
+ The full text is in /usr/share/doc/framebath/hp5-preset-MIT.txt.
